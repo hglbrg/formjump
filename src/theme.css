@@ -1,0 +1,75 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	--pico-font-family: 'Outfit', sans-serif;
+	font-family: var(--pico-font-family);
+}
+
+.form-jump-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	pointer-events: none;
+}
+
+.form-jump-help {
+	position: fixed;
+	top: 1rem;
+	left: 50%;
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+	transform: translateX(-50%);
+	border: var(--pico-border-width) solid var(--pico-primary);
+	border-radius: var(--pico-border-radius);
+	background: var(--pico-background-color);
+	box-shadow: var(--pico-box-shadow);
+	color: var(--pico-color);
+}
+
+.form-jump-hint {
+	position: fixed;
+	padding: 0.1rem 0.4rem;
+	transform: translate(-0.3rem, -0.3rem);
+	border: var(--pico-border-width) solid var(--pico-primary);
+	border-radius: var(--pico-border-radius);
+	background: var(--pico-primary);
+	color: var(--pico-primary-inverse);
+	font-size: 0.8rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.form-jump-fold-tray {
+	position: fixed;
+	left: 50%;
+	width: min(56rem, calc(100vw - 2rem));
+	max-height: 22vh;
+	overflow: auto;
+	padding: 0.5rem 0.75rem;
+	transform: translateX(-50%);
+	border: var(--pico-border-width) solid var(--pico-primary);
+	border-radius: var(--pico-border-radius);
+	background: var(--pico-background-color);
+	box-shadow: var(--pico-box-shadow);
+	color: var(--pico-color);
+}
+
+.form-jump-fold-tray-top {
+	top: 4rem;
+}
+
+.form-jump-fold-tray-bottom {
+	bottom: 1rem;
+}
+
+.form-jump-fold-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.75rem;
+	margin: 0.35rem 0 0;
+	padding: 0;
+	list-style: none;
+}
