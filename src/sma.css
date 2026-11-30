@@ -536,7 +536,7 @@ button[aria-invalid="true"],
 label,
 legend {
   display: inline-block;
-  margin-block-end: var(--sma-space-2);
+  margin-block-end: var(--sma-space-4);
   color: var(--sma-on-surface-variant);
   font-size: var(--sma-type-body-medium-size);
   line-height: var(--sma-type-body-medium-line);
