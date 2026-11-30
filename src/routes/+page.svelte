@@ -22,10 +22,10 @@
 		oninput={updateInvalidState}
 		onchange={updateInvalidState}
 	>
-		<section aria-labelledby="about-you-heading">
+		<article aria-labelledby="about-you-heading">
 			<h2 id="about-you-heading">About you</h2>
 
-			<fieldset role="group" aria-label="Name">
+			<div class="grid">
 				<label for="first-name">
 					First name <span>(required)</span>
 					<input
@@ -52,72 +52,78 @@
 					/>
 					<small id="last-name-error"></small>
 				</label>
-			</fieldset>
+			</div>
 			<small id="name-hint">Use letters and numbers only, with no spaces or punctuation.</small>
 
-			<label for="email">
-				Email address <span>(required)</span>
-				<input
-					id="email"
-					name="email"
-					type="email"
-					autocomplete="email"
-					pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)+"
-					title="Enter an email address with a domain and top-level domain, such as name@example.travel."
-					aria-describedby="email-hint email-error"
-					required
-				/>
-				<small id="email-error"></small>
-			</label>
-			<small id="email-hint">We’ll send your registration details to this address.</small>
+			<div class="grid">
+				<label for="email">
+					Email address <span>(required)</span>
+					<input
+						id="email"
+						name="email"
+						type="email"
+						autocomplete="email"
+						pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)+"
+						title="Enter an email address with a domain and top-level domain, such as name@example.travel."
+						aria-describedby="email-hint email-error"
+						required
+					/>
+					<small id="email-error"></small>
+					<small id="email-hint">We’ll send your registration details to this address.</small>
+				</label>
 
-			<label for="phone">
-				Phone number <span>(optional)</span>
-				<input id="phone" name="phone" type="tel" autocomplete="tel" />
-			</label>
+				<label for="phone">
+					Phone number <span>(optional)</span>
+					<input id="phone" name="phone" type="tel" autocomplete="tel" />
+				</label>
+			</div>
 
-			<label for="organization">
-				Organization <span>(optional)</span>
-				<input id="organization" name="organization" autocomplete="organization" />
-			</label>
+			<div class="grid">
+				<label for="organization">
+					Organization <span>(optional)</span>
+					<input id="organization" name="organization" autocomplete="organization" />
+				</label>
 
-			<label for="role">
-				What best describes your role? <span>(required)</span>
-				<select id="role" name="role" aria-describedby="role-error" required>
-					<option value="" selected disabled>Select a role</option>
-					<option value="student">Student</option>
-					<option value="educator">Educator</option>
-					<option value="community-member">Community member</option>
-					<option value="other">Other</option>
-				</select>
-				<small id="role-error"></small>
-			</label>
-		</section>
+				<label for="role">
+					What best describes your role? <span>(required)</span>
+					<select id="role" name="role" aria-describedby="role-error" required>
+						<option value="" selected disabled>Select a role</option>
+						<option value="student">Student</option>
+						<option value="educator">Educator</option>
+						<option value="community-member">Community member</option>
+						<option value="other">Other</option>
+					</select>
+					<small id="role-error"></small>
+				</label>
+			</div>
+		</article>
 
-		<section aria-labelledby="location-heading">
+		<article aria-labelledby="location-heading">
 			<h2 id="location-heading">Mailing address</h2>
 
-			<label for="address-line-1">
-				Street address <span>(required)</span>
-				<input
-					id="address-line-1"
-					name="addressLine1"
-					autocomplete="address-line1"
-					aria-describedby="address-line-1-error"
-					required
-				/>
-				<small id="address-line-1-error"></small>
-			</label>
-			<label for="address-line-2">
-				Apartment, suite, or unit <span>(optional)</span>
-				<input
-					id="address-line-2"
-					name="addressLine2"
-					autocomplete="address-line2"
-				/>
-			</label>
+			<div class="grid">
+				<label for="address-line-1">
+					Street address <span>(required)</span>
+					<input
+						id="address-line-1"
+						name="addressLine1"
+						autocomplete="address-line1"
+						aria-describedby="address-line-1-error"
+						required
+					/>
+					<small id="address-line-1-error"></small>
+				</label>
+				<label for="address-line-2">
+					Apartment, suite, or unit <span>(optional)</span>
+					<input
+						id="address-line-2"
+						name="addressLine2"
+						autocomplete="address-line2"
+					/>
+				</label>
+			</div>
 
-			<fieldset role="group" aria-label="City and region">
+			<div class="grid">
 				<label for="city">
 					City <span>(required)</span>
 					<input
@@ -140,9 +146,7 @@
 					/>
 					<small id="region-error"></small>
 				</label>
-			</fieldset>
 
-			<fieldset role="group" aria-label="Postal code and country">
 				<label for="postal-code">
 					Postal code <span>(required)</span>
 					<input
@@ -165,10 +169,10 @@
 					/>
 					<small id="country-error"></small>
 				</label>
-			</fieldset>
-		</section>
+			</div>
+		</article>
 
-		<section aria-labelledby="workshop-heading">
+		<article aria-labelledby="workshop-heading">
 			<h2 id="workshop-heading">Workshop details</h2>
 
 			<label for="session">
@@ -182,27 +186,29 @@
 				<small id="session-error"></small>
 			</label>
 
-			<label for="dietary-needs">
-				Dietary needs <span>(optional)</span>
-				<textarea
-					id="dietary-needs"
-					name="dietaryNeeds"
-					aria-describedby="dietary-hint"
-					rows="3"
-				></textarea>
-			</label>
-			<small id="dietary-hint">Share any dietary requirements we should know about.</small>
+			<div class="grid">
+				<label for="dietary-needs">
+					Dietary needs <span>(optional)</span>
+					<textarea
+						id="dietary-needs"
+						name="dietaryNeeds"
+						aria-describedby="dietary-hint"
+						rows="3"
+					></textarea>
+					<small id="dietary-hint">Share any dietary requirements we should know about.</small>
+				</label>
 
-			<label for="accessibility-needs">
-				Access needs or accommodations <span>(optional)</span>
-				<textarea
-					id="accessibility-needs"
-					name="accessibilityNeeds"
-					aria-describedby="accessibility-hint"
-					rows="3"
-				></textarea>
-			</label>
-			<small id="accessibility-hint">Tell us how we can help you take part comfortably.</small>
+				<label for="accessibility-needs">
+					Access needs or accommodations <span>(optional)</span>
+					<textarea
+						id="accessibility-needs"
+						name="accessibilityNeeds"
+						aria-describedby="accessibility-hint"
+						rows="3"
+					></textarea>
+					<small id="accessibility-hint">Tell us how we can help you take part comfortably.</small>
+				</label>
+			</div>
 
 			<fieldset>
 				<legend>How may we contact you about this registration?</legend>
@@ -223,9 +229,9 @@
 					Send me occasional updates about future workshops.
 				</label>
 			</fieldset>
-		</section>
+		</article>
 
-		<section aria-labelledby="agreement-heading">
+		<article aria-labelledby="agreement-heading">
 			<h2 id="agreement-heading">Agreement</h2>
 			<fieldset>
 				<legend>Terms and conditions</legend>
@@ -240,11 +246,11 @@
 					I agree to the workshop terms and conditions (required).
 				</label>
 				<small id="terms-error"></small>
-				<button type="button" class="secondary" onclick={() => termsDialog.showModal()}>
+				<button type="button" class="text" onclick={() => termsDialog.showModal()}>
 					Read the workshop terms and conditions
 				</button>
 			</fieldset>
-		</section>
+		</article>
 
 		<button type="submit">Review registration</button>
 		<p role="status" aria-live="polite">{submissionMessage}</p>
