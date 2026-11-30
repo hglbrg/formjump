@@ -542,6 +542,11 @@ legend {
   line-height: var(--sma-type-body-medium-line);
 }
 
+form > label,
+form > article > label {
+  display: block;
+}
+
 input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
 select,
 textarea {

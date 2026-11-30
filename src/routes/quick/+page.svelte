@@ -19,36 +19,38 @@
 		oninput={updateInvalidState}
 		onchange={updateInvalidState}
 	>
-		<label for="quick-name">
-			Name <span>(required)</span>
-			<input
-				id="quick-name"
-				name="name"
-				autocomplete="name"
-				pattern="[A-Za-z0-9]+"
-				title="Use letters and numbers only."
-				aria-describedby="quick-name-hint quick-name-error"
-				required
-			/>
-			<small id="quick-name-error"></small>
-		</label>
-		<small id="quick-name-hint">Use letters and numbers only, with no spaces or punctuation.</small>
+		<div class="grid">
+			<label for="quick-name">
+				Name <span>(required)</span>
+				<input
+					id="quick-name"
+					name="name"
+					autocomplete="name"
+					pattern="[A-Za-z0-9]+"
+					title="Use letters and numbers only."
+					aria-describedby="quick-name-hint quick-name-error"
+					required
+				/>
+				<small id="quick-name-error"></small>
+				<small id="quick-name-hint">Use letters and numbers only, with no spaces or punctuation.</small>
+			</label>
 
-		<label for="quick-email">
-			Email address <span>(required)</span>
-			<input
-				id="quick-email"
-				name="email"
-				type="email"
-				autocomplete="email"
-				pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)+"
-				title="Enter an email address with a domain and top-level domain, such as name@example.travel."
-				aria-describedby="quick-email-hint quick-email-error"
-				required
-			/>
-			<small id="quick-email-error"></small>
-		</label>
-		<small id="quick-email-hint">Any valid top-level domain is accepted.</small>
+			<label for="quick-email">
+				Email address <span>(required)</span>
+				<input
+					id="quick-email"
+					name="email"
+					type="email"
+					autocomplete="email"
+					pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)+"
+					title="Enter an email address with a domain and top-level domain, such as name@example.travel."
+					aria-describedby="quick-email-hint quick-email-error"
+					required
+				/>
+				<small id="quick-email-error"></small>
+				<small id="quick-email-hint">Any valid top-level domain is accepted.</small>
+			</label>
+		</div>
 
 		<label for="quick-topic">
 			Topic <span>(required)</span>
