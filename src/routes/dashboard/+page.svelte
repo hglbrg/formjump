@@ -38,10 +38,10 @@
 		<section class="intro"><div><p class="eyebrow">Trafikläge · Sverige</p><h2>Dagens trafik</h2></div><div class="filters"><label for="area">Trafikområde</label><select id="area" bind:value={area}><option value="all">Alla områden</option><option>Göteborg</option><option>Oxelösund</option><option>Stockholm</option><option>Luleå</option><option>Malmö</option></select><label for="search">Sök fartyg</label><input id="search" type="search" placeholder="Namn eller IMO-nummer" bind:value={query} /></div></section>
 		<section class="metrics" aria-label="Traffic summary"><article><small>Fartyg i svenska farvatten</small><strong>128</strong><span>↑ 6 sedan 06:00</span></article><article><small>Planerade anlöp idag</small><strong>46</strong><span>12 kommande 6 timmar</span></article><article><small>Aktiva lotsuppdrag</small><strong>17</strong><span>3 väntar på tilldelning</span></article><article class="metric-alert"><small>Aktiva driftmeddelanden</small><strong>02</strong><span>1 påverkar lotsning</span></article></section>
 		<div class="panes">
-			<Pane id="traffic-map" title="Sjötrafik" position={1} summary="Interactive map with port calls and example routes across the Baltic Sea." class="map-panel">
-				<header class="panel-head"><div><p class="eyebrow">Simulerad översikt · Östersjön</p><h2 id="map-title">Sjötrafik</h2></div><span class="map-source">Kartdemo</span></header>
+			<Pane id="traffic-map" title="Hamnorter" position={1} summary="Map of Swedish port towns at approximate town-centre positions; no routes are shown." class="map-panel">
+				<header class="panel-head"><div><p class="eyebrow">Östersjön · kartdemo</p><h2 id="map-title">Hamnorter</h2></div><span class="map-source">Kartdemo</span></header>
 				<TrafficMap />
-				<footer class="panel-foot"><span class="online"><i></i> Simulerad trafik · demo</span><a href="#arrivals">Visa fartygslista ↓</a></footer>
+				<footer class="panel-foot"><span class="online"><i></i> Hamnorter · demo</span><a href="#arrivals">Visa fartygslista ↓</a></footer>
 			</Pane>
 			<Pane id="alerts" title="Driftmeddelanden" position={2} summary="Active navigation and port service alerts." visible={showAlerts} class="alerts">
 				<header class="panel-head"><div><p class="eyebrow">Kräver uppmärksamhet</p><h2 id="alerts-title">Driftmeddelanden <b class="count">2</b></h2></div><a href="#activity">Alla meddelanden →</a></header>
