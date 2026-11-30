@@ -1,4 +1,4 @@
-<header>
+<header class="container">
 	<nav aria-label="Main navigation">
 		<ul>
 			<li><a href="/" aria-label="Form practice home"><strong>Form practice</strong></a></li>

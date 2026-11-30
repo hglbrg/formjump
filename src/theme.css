@@ -4,8 +4,65 @@ h3,
 h4,
 h5,
 h6 {
-	--pico-font-family: 'Outfit', sans-serif;
-	font-family: var(--pico-font-family);
+	--sma-font-family: 'Oswald', sans-serif;
+	font-family: var(--sma-font-family);
+}
+
+label,
+legend {
+	--sma-font-family: 'Oswald', sans-serif;
+	font-family: var(--sma-font-family);
+}
+
+label:has(small) small {
+	font-family: var(--sma-font-family-sans);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+select,
+textarea {
+	border: 0;
+	border-bottom: var(--sma-border-width) solid var(--sma-outline);
+	border-color: var(--sma-outline);
+	border-radius: var(--sma-shape-md) var(--sma-shape-md) 0 0;
+	background: var(--sma-surface-container-high);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus,
+select:focus,
+textarea:focus {
+	border-color: var(--sma-primary);
+	border-bottom-width: 2px;
+	background: var(--sma-surface-container-high);
+	box-shadow: none;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+	border-color: var(--sma-danger);
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+	border-color: var(--sma-danger);
+	border-bottom-width: 2px;
+	box-shadow: none;
+}
+
+input[aria-invalid="false"],
+select[aria-invalid="false"],
+textarea[aria-invalid="false"] {
+	border-color: var(--sma-success);
+}
+
+input[aria-invalid="false"]:focus,
+select[aria-invalid="false"]:focus,
+textarea[aria-invalid="false"]:focus {
+	border-color: var(--sma-success);
+	border-bottom-width: 2px;
+	box-shadow: none;
 }
 
 .form-jump-layer {
@@ -22,21 +79,98 @@ h6 {
 	margin: 0;
 	padding: 0.5rem 0.75rem;
 	transform: translateX(-50%);
-	border: var(--pico-border-width) solid var(--pico-primary);
-	border-radius: var(--pico-border-radius);
-	background: var(--pico-background-color);
-	box-shadow: var(--pico-box-shadow);
-	color: var(--pico-color);
+	border: var(--sma-border-width) solid var(--sma-primary);
+	border-radius: var(--sma-border-radius);
+	background: var(--sma-surface);
+	box-shadow: var(--sma-elevation-2);
+	color: var(--sma-on-surface);
+}
+
+article {
+	border: 0;
+	box-shadow: none;
+}
+
+fieldset {
+	border: 0;
+	padding: 0;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+	appearance: none;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	margin: 0;
+	border: 0;
+	background: var(--sma-surface-container-high);
+	color: var(--sma-on-primary);
+	cursor: pointer;
+}
+
+input[type="checkbox"] {
+	border-radius: var(--sma-shape-xs);
+}
+
+input[type="radio"] {
+	border-radius: 50%;
+}
+
+input[type="checkbox"]::before {
+	content: '';
+	inline-size: 0.65rem;
+	block-size: 0.65rem;
+	background: currentColor;
+	clip-path: polygon(14% 44%, 0 64%, 38% 100%, 100% 20%, 82% 0, 35% 62%);
+	transform: scale(0);
+}
+
+input[type="radio"]::before {
+	content: '';
+	inline-size: 0.55rem;
+	block-size: 0.55rem;
+	border-radius: 50%;
+	background: currentColor;
+	transform: scale(0);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+	background: var(--sma-primary);
+}
+
+input[type="checkbox"]:checked::before {
+	transform: scale(1);
+}
+
+input[type="radio"]:checked::before {
+	transform: scale(1);
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+	outline: 2px solid var(--sma-primary);
+	outline-offset: 2px;
+}
+
+button,
+[type="button"],
+[type="submit"],
+[type="reset"],
+[role="button"] {
+	min-height: calc(var(--sma-type-body-large-line) + 1.5rem + 1px);
 }
 
 .form-jump-hint {
 	position: fixed;
 	padding: 0.1rem 0.4rem;
 	transform: translate(-0.3rem, -0.3rem);
-	border: var(--pico-border-width) solid var(--pico-primary);
-	border-radius: var(--pico-border-radius);
-	background: var(--pico-primary);
-	color: var(--pico-primary-inverse);
+	border: var(--sma-border-width) solid var(--sma-primary);
+	border-radius: var(--sma-border-radius);
+	background: var(--sma-primary);
+	color: var(--sma-on-primary);
 	font-size: 0.8rem;
 	font-weight: 700;
 	line-height: 1.2;
@@ -50,11 +184,11 @@ h6 {
 	overflow: auto;
 	padding: 0.5rem 0.75rem;
 	transform: translateX(-50%);
-	border: var(--pico-border-width) solid var(--pico-primary);
-	border-radius: var(--pico-border-radius);
-	background: var(--pico-background-color);
-	box-shadow: var(--pico-box-shadow);
-	color: var(--pico-color);
+	border: var(--sma-border-width) solid var(--sma-primary);
+	border-radius: var(--sma-border-radius);
+	background: var(--sma-surface);
+	box-shadow: var(--sma-elevation-2);
+	color: var(--sma-on-surface);
 }
 
 .form-jump-fold-tray-top {

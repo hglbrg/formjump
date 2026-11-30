@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '@picocss/pico/css/pico.min.css';
+	import '../sma.css';
 	import '../theme.css';
 	import FormJump from '../lib/FormJump.svelte';
 	import AppHeader from '../lib/AppHeader.svelte';
