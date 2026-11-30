@@ -1,56 +1,37 @@
-# sv
+# Formtest
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Formtest explores **Flash.nvim-style keyboard navigation for web forms**. Instead of tabbing through every control or scrolling to find a field, open a hint overlay, press the key shown beside a field, and move focus directly to it.
 
-## Creating a project
+The project is a small SvelteKit demo and experiment. It pairs that navigation idea with examples of accessible, native HTML forms and browser validation.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Try it
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- `/` — Community workshop registration form, with contact details, mailing address, session preferences, and accommodation fields.
+- `/quick` — Short inquiry form for contacting the workshop team.
+- `/dashboard` — Full-width maritime traffic dashboard concept with vessel calls, pilotage planning, alerts, activity, and an interactive map. Dashboard panes include metadata for their identity, display order, visibility, and summary.
 
-To recreate this project with the same configuration:
+On a form or the dashboard, press **Ctrl+Meta** to show keyboard hints. Press a displayed letter to scroll to and focus that field or dashboard pane. Press **Escape** or **Tab** to close the overlay; clicking also closes it. The overlay summarizes targets above or below the current viewport. Reduced-motion preferences are respected when scrolling.
 
-```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" playwright="demo:no" --install npm formtest
-```
+## Forms and accessibility
 
-## Adding features
+The examples use semantic HTML controls and native constraint validation, with required and optional fields, autocomplete, associated labels, inline validation messages, and accessible status messages. The forms currently demonstrate client-side interaction only: submitting displays a confirmation message and does not send or store data.
 
-Add features to your project with `sv add`:
+## Development
+
+Requires Node.js and npm.
 
 ```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
-
-To create a production version of your app:
+Useful project commands:
 
 ```sh
-npm run build
+npm run check       # Svelte and TypeScript checks
+npm run lint        # Prettier and ESLint checks
+npm run test:unit   # Unit and component tests
+npm run build       # Production build
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The app is built with SvelteKit and Svelte 5. Styling follows the project's SMA CSS theme, which preserves Pico's semantic HTML patterns with SMA-named custom properties.
